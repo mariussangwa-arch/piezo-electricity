@@ -13,11 +13,11 @@ public class ShowCurrentWorkingDir  {
             Files.createDirectory(path2);
             System.out.println("Directory created successfully");
         } catch (IOException e) {
-            System.out.println("Could not create directory");
+            System.out.println("Could not create directory "+ e);
         }
 
-        if(Files.exists(path)){
-            System.out.println("The file exists: " + path);
+        if(Files.exists(path.toAbsolutePath())){
+            System.out.println("The file exists: " + path.toAbsolutePath());
         }else{
             System.out.println("The file doesn't exist");
         }
@@ -26,6 +26,7 @@ public class ShowCurrentWorkingDir  {
             System.out.println(path + " is a regular file");
         }
         System.out.println(System.getProperty("user.dir"));
+        System.out.println(path2.toAbsolutePath());
     }
     
 }

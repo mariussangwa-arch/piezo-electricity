@@ -1,6 +1,5 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.io.File;
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -17,7 +16,9 @@ public class Write {
                 return ;
             }
             System.out.print("Enter the content: ");
-            String content = input.next();
+            String content = input.nextLine();
+
+            System.out.println(content);
 
 
             Files.writeString(fileName,content);
